@@ -73,57 +73,169 @@ initServerWithProvider().then(server => {
 
 In this example, `CustomProvider` is a placeholder for your actual provider implementation. The server is initialized with this custom provider, which allows you to integrate with different messaging infrastructures as per your project requirements.
 
-## Publishing Messages
+# Publishing Messages
 
-Once the server is set up, you can publish messages to various topics. Here's how to create a publisher and send messages:
+Once the server is set up, you can publish messages to various topics. Below are examples demonstrating different configurations for creating a publisher and sending messages.
+
+## Example 1: Minimal Configuration with a Single Topic
+
+You can initialize a publisher with minimal configuration, specifying only a single topic:
 
 ```javascript
 import { Publisher } from 'taulukko-messages';
 
-async function publishMessage() {
+async function publishMinimalMessage() {
   const publisher = Publisher.create({
-    server: "taulukko://localhost:7777", // Server URL
-    topics: ["topic.helloWorld"] // Topics to publish
+    topics: ["topic.simpleMessage"] // Only specify the topic
   });
 
   await publisher.open();
-  await publisher.send("Hello World");
+  await publisher.send("Simple message");
   await publisher.close();
 }
 
 // Usage
-publishMessage();
+publishMinimalMessage();
 ```
 
-This example shows how to send a "Hello World" message to the "topic.helloWorld" topic.
+In this minimal configuration example, the publisher sends a message to the "topic.simpleMessage" topic with default server settings. The default host is localhost and the default port is 7777.
 
-## Subscribing to Topics
+## Example 2: Specifying Server Port and Multiple Topics
 
-To receive messages, set up a subscriber for one or more topics. Here's an example of how to subscribe to a topic and handle incoming messages:
+You can specify the server port and multiple topics:
+
+```javascript
+import { Publisher } from 'taulukko-messages';
+
+async function publishToMultipleTopics() {
+  const publisher = Publisher.create({
+    server: "taulukko://myserver.com:7778", // Server URL with specified port
+    topics: ["topic.first", "topic.second"] // Multiple topics
+  });
+
+  await publisher.open();
+  await publisher.send("topic.first","Hello World");
+  await publisher.send("topic.second","Another message");
+  await publisher.close();
+}
+
+// Usage
+publishToMultipleTopics();
+```
+
+This example demonstrates sending messages to two different topics on a server running on port `7777`.
+
+## Example 3: Using a Custom Provider
+
+For advanced use cases, initialize the publisher with a custom provider:
+
+```javascript
+import { Publisher, CustomPublisherProvider } from 'taulukko-messages';
+
+async function publishWithCustomProvider() {
+  const publisher = Publisher.create({
+    topics: ["topic.advanced"],
+    provider: new CustomPublisherProvider({ /* provider-specific options */ })
+  });
+
+  await publisher.open();
+  await publisher.send("topic.advanced","Advanced message");
+  await publisher.close();
+}
+
+// Usage
+publishWithCustomProvider();
+```
+
+In this example, `CustomPublisherProvider` is a placeholder for your actual provider implementation. The publisher is initialized with this custom provider, which allows you to integrate with different messaging infrastructures as per your project requirements.
+ 
+
+# Subscribing to Topics
+
+To receive messages, you need to set up a subscriber for one or more topics. Below are examples showing different configurations for creating a subscriber to handle incoming messages.
+
+## Example 1: Minimal Configuration with a Single Topic
+
+Here's how to create a subscriber with minimal configuration, specifying only one topic:
 
 ```javascript
 import { Subscriber, Message } from 'taulukko-messages';
 
-async function subscribeToTopic() {
+async function subscribeToSingleTopic() {
   const subscriber = Subscriber.create({
-    server: "taulukko://localhost:7777", // Server URL
-    topics: ["topic.helloWorld"], // Topics to subscribe
+    topics: ["topic.simpleMessage"], // Specify only the topic
     handler: (message: Message) => {
       console.log(`Received message on ${message.topic}: ${message.data}`);
     }
   });
 
   await subscriber.open();
-  // Keep the subscription open to listen for messages
+  // The subscription remains open to listen for messages
   // ...
   await subscriber.close();
 }
 
 // Usage
-subscribeToTopic();
+subscribeToSingleTopic();
 ```
 
-In this example, the subscriber listens to the "topic.helloWorld" topic and logs any received messages to the console.
+In this example, the subscriber listens to the "topic.simpleMessage" topic and logs any received messages. The default host is localhost, and default port is 7777.
+
+## Example 2: Specifying Server Port and Domain
+
+You can specify both the server port and domain for the subscriber:
+
+```javascript
+import { Subscriber, Message } from 'taulukko-messages';
+
+async function subscribeWithServerDetails() {
+  const subscriber = Subscriber.create({
+    server: "taulukko://myserver.com:7778", // Specify server URL and port
+    topics: ["topic.specificTopic"],
+    handler: (message: Message) => {
+      console.log(`Received message on ${message.topic}: ${message.data}`);
+    }
+  });
+
+  await subscriber.open();
+  // The subscription remains open to listen for messages
+  // ...
+  await subscriber.close();
+}
+
+// Usage
+subscribeWithServerDetails();
+```
+
+This example demonstrates subscribing to a topic on a specific server URL and port.
+
+## Example 3: Subscribing to Multiple Topics with a Custom Provider
+
+For more advanced use cases, you can subscribe to multiple topics using a custom provider:
+
+```javascript
+import { Subscriber, Message, CustomSubscriberProvider } from 'taulukko-messages';
+
+async function subscribeWithCustomProvider() {
+  const subscriber = Subscriber.create({
+    topics: ["topic.one", "topic.two"],
+    provider: new CustomSubscriberProvider({ /* provider-specific options */ }),
+    handler: (message: Message) => {
+      console.log(`Received message on ${message.topic}: ${message.data}`);
+    }
+  });
+
+  await subscriber.open();
+  // The subscription remains open to listen for messages on multiple topics
+  // ...
+  await subscriber.close();
+}
+
+// Usage
+subscribeWithCustomProvider();
+```
+
+In this advanced example, `CustomSubscriberProvider` is a placeholder for your actual provider implementation. The subscriber is initialized to listen to multiple topics using this custom provider, which allows you to integrate with different messaging infrastructures as per your project requirements.
 
 ## Conclusion
 
