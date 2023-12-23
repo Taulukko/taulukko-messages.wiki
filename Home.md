@@ -68,9 +68,6 @@ async function subscribeToTopic() {
 
 For more detailed examples and usage, please refer to the [Usage Examples section](https://github.com/Taulukko/taulukko-messages/wiki/Usage-Examples).
 
-## Further Information
-
-For comprehensive details on usage, customization, and contributing to Taulukko Messages, please visit our [Documentation](https://github.com/Taulukko/taulukko-messages/wiki/Documentation).
 
 ### Contributing
 
