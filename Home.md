@@ -44,7 +44,7 @@ npm install taulukko-messages
 import { Server } from 'taulukko-messages';
 
 async function initServer() {
-  const server = Server.create({ port: 7777 });
+  const server = Server.create();
   await server.open();
   return server;
 }
