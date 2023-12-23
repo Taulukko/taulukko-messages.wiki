@@ -78,7 +78,7 @@ Taulukko Messages is an open source project, and community contributions are ess
 
 ### License
 
-Taulukko Messages is licensed under the Creative Commons MIT License. For more information, see the [LICENSE.md](https://github.com/Taulukko/taulukko-messages/blob/main/LICENSE) file.
+Taulukko Messages is licensed under the Creative Commons MIT License. For more information, see the [LICENSE](https://github.com/Taulukko/taulukko-messages/blob/main/LICENSE) file.
 
 ---
 
