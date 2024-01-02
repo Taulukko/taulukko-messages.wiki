@@ -163,13 +163,13 @@ import { Subscriber, Message } from 'taulukko-messages';
 
 async function subscribeToSingleTopic() {
   const subscriber = Subscriber.create({
-    topics: ["topic.simpleMessage"], // Specify only the topic
-    handler: (message: Message) => {
-      console.log(`Received message on ${message.topic}: ${message.data}`);
-    }
+    topics: ["topic.simpleMessage"], // Specify only the topic you want listen
   });
 
   await subscriber.open();
+  subscriber.on((message:Message)=>{
+     console.log(`Received message on ${message.topic}: ${message.data}`);
+  });
   // The subscription remains open to listen for messages
   // ...
   await subscriber.close();
