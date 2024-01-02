@@ -56,14 +56,33 @@ async function initServer() {
 import { Publisher, Subscriber, Message } from 'taulukko-messages';
 
 // Publishing
-async function publishMessage() {
-  // ... Publisher setup and message sending logic ...
+
+async function publishMinimalMessage() {
+  const publisher = Publisher.create({
+    topics: ["topic.simpleMessage"] // Only specify the topic
+  });
+
+  await publisher.open();
+  await publisher.send("Simple message");
+  await publisher.close();
 }
+```
 
 // Subscribing
-async function subscribeToTopic() {
-  // ... Subscriber setup and message handling logic ...
+async function subscribeToSingleTopic() {
+  const subscriber = Subscriber.create({
+    topics: ["topic.simpleMessage"], // Specify only the topic
+    handler: (message: Message) => {
+      console.log(`Received message on ${message.topic}: ${message.data}`);
+    }
+  });
+
+  await subscriber.open();
+  // The subscription remains open to listen for messages
+  // ...
+  await subscriber.close();
 }
+
 ```
 
 For more detailed examples and usage, please refer to the [Usage Examples section](https://github.com/Taulukko/taulukko-messages/wiki/Usage-Examples).
