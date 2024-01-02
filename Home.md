@@ -70,15 +70,16 @@ async function publishMinimalMessage() {
 // Subscribing
 async function subscribeToSingleTopic() {
   const subscriber = Subscriber.create({
-    topics: ["topic.simpleMessage"], // Specify only the topic
-    handler: (message: Message) => {
-      console.log(`Received message on ${message.topic}: ${message.data}`);
-    }
+    topics: ["topic.simpleMessage"] // Specify only the topic
   });
 
   await subscriber.open();
   // The subscription remains open to listen for messages
-  // ...
+  
+  subscriber.on((message:Message)=>{
+     console.log(`Received message on ${message.topic}: ${message.data}`);
+  });
+   
   await subscriber.close();
 }
 
