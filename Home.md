@@ -67,7 +67,7 @@ async function publishMinimalMessage() {
   await publisher.close();
 }
 ```
-
+```javascript
 // Subscribing
 async function subscribeToSingleTopic() {
   const subscriber = Subscriber.create({
