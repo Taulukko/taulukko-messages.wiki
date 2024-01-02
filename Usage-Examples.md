@@ -114,8 +114,8 @@ async function publishToMultipleTopics() {
   });
 
   await publisher.open();
-  await publisher.send("topic.first","Hello World");
-  await publisher.send("topic.second","Another message");
+  await publisher.send("Hello World");
+  await publisher.send("Another message");
   await publisher.close();
 }
 
