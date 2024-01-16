@@ -90,7 +90,7 @@ For more detailed examples and usage, please refer to the [Usage Examples sectio
 
 ### Contributing
 
-Taulukko Messages is an open source project, and community contributions are essential to its growth and improvement. To contribute, fork the repository, make your changes, and submit a Pull Request. We appreciate your input!
+As an open-source project, Taulukko Messages thrives on the invaluable contributions of our community. Your expertise and insights can significantly aid in the project's continued growth and enhancement. We warmly invite you to join our collaborative efforts. To get started, simply fork the repository, implement your changes, and submit a Pull Request. For detailed guidelines and more ways to contribute, please visit our '[Taulukko Messages ‐ Developer's Guide]' page. Your participation and contributions are highly appreciated!
 
 ### License
 
