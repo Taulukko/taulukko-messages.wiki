@@ -238,13 +238,13 @@ subscribeWithCustomProvider();
 In this advanced example, `CustomSubscriberProvider` is a placeholder for your actual provider implementation. The subscriber is initialized to listen to multiple topics using this custom provider, which allows you to integrate with different messaging infrastructures as per your project requirements.
 
 #Changing the Log Level
+
 To customize the verbosity of the logging output in Taulukko Messages, you can adjust the log level through the logLevel parameter. This allows you to control the amount and type of information you receive in your logs, which can be crucial for debugging and monitoring your messaging system.
 
 Here's how you can set the log level:
 
-javascript
-Copy code
-import { Subscriber, Message, LogLevel } from 'taulukko-messages';
+ 
+`import { Subscriber, Message, LogLevel } from 'taulukko-messages';
 
 async function subscribeWithCustomLogLevel() {
   const subscriber = Subscriber.create({
@@ -263,6 +263,8 @@ async function subscribeWithCustomLogLevel() {
 
 // Usage
 subscribeWithCustomLogLevel();
+`
+ 
 In this example, the LogLevel.INFO is used to set the logging level to 'Info'. You can replace LogLevel.INFO with any other log level as per your requirement, such as LogLevel.DEBUG, LogLevel.WARN, LogLevel.ERROR, etc.
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
