@@ -249,9 +249,9 @@ Here's how you can set the log level:
 async function subscribeWithCustomLogLevel() {
   const subscriber = Subscriber.create({
     topics: ["your.topic"],
-    logLevel: LogLevel.INFO, // Set the desired log level
+    defaultLogLevel: LogLevel.INFO, // Set the desired log level default
     handler: (message: Message) => {
-      console.log(`Received message on ${message.topic}: ${message.data}`);
+      //...
     }
   });
 
@@ -265,7 +265,16 @@ async function subscribeWithCustomLogLevel() {
 subscribeWithCustomLogLevel();
 ```
  
-In this example, the LogLevel.INFO is used to set the logging level to 'Info'. You can replace LogLevel.INFO with any other log level as per your requirement, such as LogLevel.DEBUG, LogLevel.WARN, LogLevel.ERROR, etc.
+## Log Levels
+
+Taulukko Messages supports several log levels, allowing you to control the detail of logging information. The levels, in order of severity, are:
+
+CRITICAL (1): Critical issues that require immediate attention.
+ERROR (2): Error messages that indicate failures in specific operations.
+INFO (3): General operational messages that provide a summary and highlight progress.
+DEBUG (4): Detailed debug information useful during development.
+TRACE (5): Highly detailed traces for thorough diagnostics.
+Note: Higher numeric values represent more detailed logging information.
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
 
