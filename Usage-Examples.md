@@ -244,7 +244,8 @@ To customize the verbosity of the logging output in Taulukko Messages, you can a
 Here's how you can set the log level:
 
  
-```import { Subscriber, Message, LogLevel } from 'taulukko-messages';
+```javascript
+import { Subscriber, Message, LogLevel } from 'taulukko-messages';
 
 async function subscribeWithCustomLogLevel() {
   const subscriber = Subscriber.create({
