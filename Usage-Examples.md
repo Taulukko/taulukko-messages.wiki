@@ -276,7 +276,9 @@ Taulukko Messages supports several log levels, allowing you to control the detai
 * DEBUG (4): Detailed debug information useful during development.
 * TRACE (5): Highly detailed traces for thorough diagnostics.
 
-Note: Higher numeric values represent more detailed logging information.
+Notes: 
+* Higher numeric values represent more detailed logging information.
+* The log level is global for all API
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
 
