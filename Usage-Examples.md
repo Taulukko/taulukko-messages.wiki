@@ -245,25 +245,13 @@ Here's how you can set the log level:
 
  
 ```javascript
-import { Subscriber, Message, LogLevel } from 'taulukko-messages';
 
-async function subscribeWithCustomLogLevel() {
-  const subscriber = Subscriber.create({
-    topics: ["your.topic"],
-    defaultLogLevel: LogLevel.INFO, // Set the desired log level default
-    handler: (message: Message) => {
-      //...
-    }
-  });
+import { globalConfiguration, LogLevel } from "taulukko-messages';
 
-  await subscriber.open();
-  // The subscription is now configured with a custom log level
-  // ...
-  await subscriber.close();
-}
-
-// Usage
-subscribeWithCustomLogLevel();
+...
+globalConfiguration.log.level =  LogLevel.DEBUG;
+...
+  
 ```
  
 ## Log Levels
