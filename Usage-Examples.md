@@ -237,7 +237,9 @@ subscribeWithCustomProvider();
 
 In this advanced example, `CustomSubscriberProvider` is a placeholder for your actual provider implementation. The subscriber is initialized to listen to multiple topics using this custom provider, which allows you to integrate with different messaging infrastructures as per your project requirements.
 
-# Changing the Log Level
+# Log Configurations
+
+## Changing the Log Level
 
 To customize the verbosity of the logging output in Taulukko Messages, you can adjust the log level through the logLevel parameter. This allows you to control the amount and type of information you receive in your logs, which can be crucial for debugging and monitoring your messaging system.
 
@@ -254,7 +256,7 @@ globalConfiguration.log.level =  LogLevel.DEBUG;
   
 ```
  
-## Log Levels
+### Log Levels
 
 Taulukko Messages supports several log levels, allowing you to control the detail of logging information. The levels, in order of severity, are:
 
@@ -269,6 +271,30 @@ Notes:
 * The log level is global for all API
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
+
+## Log Pattern
+The default pattern to head of the log is "YYYY-MM-DD HH:mm:ss.SSS [LOGLEVEL] - " , so one common log line was:
+
+`2024-03-10 10:30:52.089 INFO -  Publisher open`
+
+To change the patter, you can change with the globalConfiguration:
+
+```javascript
+   globalConfiguration.log.pattern = "DDMMYYYYHHmmssSSSS [LOGLEVEL]";
+```
+
+The message always can in the end, and isn't need put in the pattern.
+
+Bellow the supported tokens:
+
+Year: YYYY (4 digits), YY (2 digits)
+Month: MM (month with 2 digits)
+Day: DD (day of month with 1 digits)
+Hour: HH (in format 24h), hh (in format 12h)
+Minute: mm (minutes with 2 digits)
+Second: ss (second with 2 dígits)
+Decimal Second S ( S for a second/10, SS fpr a second/100, SSS for a milisecond, ...,SSSSSS for a second/1000000) 
+AM/PM: A or a
 
 # Conclusion
 
