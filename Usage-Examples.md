@@ -271,30 +271,33 @@ Notes:
 * The log level is global for all API
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
+Certainly! Here's the improved and corrected English version, formatted in Markdown:
 
 ## Log Pattern
-The default pattern to head of the log is "YYYY-MM-DD HH:mm:ss.SSS [LOGLEVEL] - " , so one common log line was:
+The default pattern for the log header is `"YYYY-MM-DD HH:mm:ss.SSS [LOGLEVEL] - "`, so a typical log line would be:
 
-`2024-03-10 10:30:52.089 INFO -  Publisher open`
+`2024-03-10 10:30:52.089 INFO - Publisher open`
 
-To change the patter, you can change with the globalConfiguration:
+To change the pattern, you can modify the `globalConfiguration`:
 
 ```javascript
-   globalConfiguration.log.pattern = "DDMMYYYYHHmmssSSSS [LOGLEVEL]";
+globalConfiguration.log.pattern = "DDMMYYYYHHmmssSSSS [LOGLEVEL]";
 ```
 
-The message always can in the end, and isn't need put in the pattern.
+The message always comes at the end, and there's no need to include it in the pattern.
 
-Bellow the supported tokens:
+Below are the supported tokens:
 
-Year: YYYY (4 digits), YY (2 digits)
-Month: MM (month with 2 digits)
-Day: DD (day of month with 1 digits)
-Hour: HH (in format 24h), hh (in format 12h)
-Minute: mm (minutes with 2 digits)
-Second: ss (second with 2 dígits)
-Decimal Second S ( S for a second/10, SS fpr a second/100, SSS for a milisecond, ...,SSSSSS for a second/1000000) 
-AM/PM: A or a
+- **Year**: `YYYY` (4 digits), `YY` (2 digits)
+- **Month**: `MM` (month with 2 digits)
+- **Day**: `DD` (day of the month with 2 digits)
+- **Hour**: `HH` (24-hour format), `hh` (12-hour format)
+- **Minute**: `mm` (minutes with 2 digits)
+- **Second**: `ss` (seconds with 2 digits)
+- **Fractional Second**: `S` (tenths of a second), `SS` (hundredths of a second), `SSS` (milliseconds), up to `SSSSSS` (microseconds)
+- **AM/PM**: `A` (uppercase), `a` (lowercase)
+
+Note: Ensure that the pattern string in `globalConfiguration.log.pattern` is correctly formatted to match the desired output. 
 
 # Conclusion
 
