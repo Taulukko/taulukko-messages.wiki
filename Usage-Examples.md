@@ -271,9 +271,8 @@ Notes:
 * The log level is global for all API
 
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
-Certainly! Here's the improved and corrected English version, formatted in Markdown:
 
-## Log Pattern
+### Log Pattern
 The default pattern for the log header is `"YYYY-MM-DD HH:mm:ss.SSS [LOGLEVEL] - "`, so a typical log line would be:
 
 `2024-03-10 10:30:52.089 INFO - Publisher open`
@@ -298,6 +297,21 @@ Below are the supported tokens:
 - **AM/PM**: `A` (uppercase), `a` (lowercase)
 
 Note: Ensure that the pattern string in `globalConfiguration.log.pattern` is correctly formatted to match the desired output. 
+
+Certainly! Here's the improved and corrected English version, formatted in Markdown:
+
+### ShowInConsole
+
+Another useful configuration is:
+
+```javascript
+globalConfiguration.log.showInConsole = true;
+```
+
+The default value is `false`, but when set to `true`, all logs will also appear in the standard output.
+
+Note: If file output is not configured or is disallowed (e.g., website log), all output will be directed to the standard output. Remember to set `showInConsole` according to your logging requirements.
+
 
 # Conclusion
 
