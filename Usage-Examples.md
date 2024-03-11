@@ -273,6 +273,9 @@ Notes:
 * Higher numeric values represent more detailed logging information.
 * The log level is global for all API
 
+Developper Notes:
+* Can be confuse separate what is more critical by the log level name (a warning or alert for example), so we recommend use the numbers, lesser numbers are more critical.
+
 This feature is particularly useful in scenarios where you need more detailed logs for troubleshooting or less verbosity for production environments.
 
 ### Log Pattern
