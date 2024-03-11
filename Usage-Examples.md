@@ -258,14 +258,17 @@ globalConfiguration.log.level =  LogLevel.DEBUG;
  
 ### Log Levels
 
-Taulukko Messages supports several log levels, allowing you to control the detail of logging information. The levels, in order of severity, are:
+Taulukko Messages supports several log levels, allowing you to control the detail of logging information. The log levels follow the protocol RFC5424 https://datatracker.ietf.org/doc/html/rfc5424#autoid-67 . The levels, in order of severity, are:
 
-* CRITICAL (1): Critical issues that require immediate attention.
-* ERROR (2): Error messages that indicate failures in specific operations.
-* INFO (3): General operational messages that provide a summary and highlight progress.
-* DEBUG (4): Detailed debug information useful during development.
-* TRACE (5): Highly detailed traces for thorough diagnostics.
-
+ * DEBUG=7, Highly detailed traces for thorough diagnostics.
+ * INFO=6, General operational messages that provide a summary and highlight progress.
+ * NOTICE=5, Operational messages need be attention.
+ * WARNING=4, Possible error messages, could indicate failures in specific operations.
+ * ERROR=3, Error messages that indicate failures in specific operations.
+ * CRITICAL=2, Critical issues that require immediate attention.
+ * ALERT=1, The system can be stopped any moment.
+ * EMERGENCY=0, The system stopped
+ 
 Notes: 
 * Higher numeric values represent more detailed logging information.
 * The log level is global for all API
