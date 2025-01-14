@@ -23,6 +23,7 @@ Taulukko Messages was developed with specific goals in mind:
 
 While Taulukko Messages is versatile, it's important to note its limitations:
 - The library does not support multi-server architectures.
+- The server need be runned into a node server. For security reasons isn't possible run into a browser. But Publisher and Subscriber run in both sides.
 - It lacks data persistence capabilities; data is lost if the server shuts down.
 - Taulukko Messages is designed for vertical scaling and is most effective in projects with a single server and a consistent, manageable client base.
 
