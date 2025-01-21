@@ -92,8 +92,8 @@ For more detailed examples and usage, please refer to the [Usage Examples sectio
 ## Examples
 * Backend using node [source backend.zip](https://github.com/gandb/templates/releases/download/V0.0.3/backend.zip)
 * Frontend Javascript Vanilla [source front-end-vanilla.zip](https://github.com/gandb/templates/releases/latest/download/front-end-vanilla.zip)
-* Frontend Javascript Vanilla [source front-end-vue.zip](https://github.com/gandb/templates/releases/latest/download/front-end-vue.zip)
-* Frontend Javascript Vanilla [source front-end-angular.zip](https://github.com/gandb/templates/releases/latest/download/front-end-angular.zip)
+* Frontend VyeJS [source front-end-vue.zip](https://github.com/gandb/templates/releases/latest/download/front-end-vue.zip)
+* Frontend Angular [source front-end-angular.zip](https://github.com/gandb/templates/releases/latest/download/front-end-angular.zip)
 
 
 ## Contributing
