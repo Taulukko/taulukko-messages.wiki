@@ -31,11 +31,21 @@ While Taulukko Messages is versatile, it's important for now to note its limitat
 
 ### Installation
 
-Taulukko Messages can be easily installed via NPM:
+Taulukko Messages can be easily installed via NPM, for server and client:
 
 ```bash
 npm install taulukko-messages
 ```
+For client only (browser enviroment):
+
+```bash
+npm install taulukko-messages
+```
+
+or
+
+`<script
+  src="https://cdn.jsdelivr.net/npm/taulukko-messages-client@0.1.41/dist/bundle/taulukko-messages-client.js"></script>`
 
 ### Basic Usage
 
