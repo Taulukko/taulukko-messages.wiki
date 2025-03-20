@@ -39,7 +39,7 @@ npm install taulukko-messages
 For client only (browser enviroment):
 
 ```bash
-npm install taulukko-messages
+npm install taulukko-messages-client
 ```
 
 or
